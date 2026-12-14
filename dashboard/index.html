@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"></div>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="sub">Pre-token protocols ranked by implied launch value · snapshot <span id="asof">…</span></p>
+    </div>
+  </div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+</header>
+
+<section class="controls" aria-label="Board controls">
+  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search protocols">
+  <select id="cat" aria-label="Filter by category"><option value="all">All categories</option></select>
+  <label class="chk"><input id="wl" type="checkbox"> Watchlist only</label>
+  <select id="sort" aria-label="Sort board">
+    <option value="implied">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7-day growth</option>
+    <option value="age">Sort: youngest first</option>
+  </select>
+  <span class="count" id="count"></span>
+</section>
+
+<main id="board" aria-busy="true"></main>
+
+<aside id="detail" class="detail" hidden aria-label="Protocol detail"></aside>
+
+<footer>
+  <p>Model <code id="modelv"></code>: implied = TVL × 0.18 × category multiple × momentum (7-day TVL change) × maturity (age) × chain breadth × watchlist boost. Live-token protocols are shown as market context only and never ranked. Every farm plan is generated from the protocol's own snapshot record. No network: all data is in <code>data.js</code>.</p>
+  <p id="srcnote"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
